@@ -2,7 +2,12 @@
 
 namespace Endeavors\Fhir\Support;
 
-class File
+use Endeavors\Fhir\Support\Contracts\FilePathInterface;
+
+/**
+ * Handle file existence creation
+ */
+class File implements FilePathInterface
 {
     private $fileSystem;
 
@@ -13,6 +18,10 @@ class File
         $this->path = $path;
 
         $this->fileSystem = new \Illuminate\Filesystem\Filesystem;
+
+        if ($this->fileSystem->isDirectory($path)) {
+            throw new \InvalidArgumentException(sprintf("The specific file, %s, cannot be a directory.", $path));
+        }
     }
 
     public static function create(string $path)
@@ -33,5 +42,25 @@ class File
     public function extension()
     {
         return $this->fileSystem->extension($this->path);
+    }
+
+    public function exists()
+    {
+        return $this->fileSystem->exists($this->path);
+    }
+
+    public function doesntExist()
+    {
+        return !$this->exists();
+    }
+
+    public function get(): string
+    {
+        return (string)$this->path;
+    }
+
+    public function __toString()
+    {
+        return $this->get();
     }
 }
