@@ -1,8 +1,8 @@
-# fhir-resource-generator
+# OpenCore
 Generate fhir resources into php classes using Laravel Artisan commands
 
 # Installation
-`composer require endeavors/fhir-resource-generator`
+`composer require endeavors/OpenCore`
 
 # Commands
 
