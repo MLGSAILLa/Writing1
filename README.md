@@ -1,4 +1,4 @@
-# PingPong
+# Writing1
 Generate fhir resources into php classes using Laravel Artisan commands
 
 # Installation
